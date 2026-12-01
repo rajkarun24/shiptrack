@@ -1,5 +1,7 @@
 # ShipTrack
 
+![CI](https://github.com/rajkarun24/shiptrack/actions/workflows/ci.yml/badge.svg)
+
 Parcel-tracking system built to practice a full DevOps pipeline (Docker, CI/CD, Terraform, Kubernetes, AWS).
 
 ## Architecture (local)
@@ -28,3 +30,8 @@ pip install -r requirements-dev.txt
 pytest
 ruff check .
 ```
+
+## CI/CD
+GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and push to `main`:
+lint + tests, secret scan (gitleaks), dependency scan (pip-audit), Docker build + image scan (Trivy).
+On `main`, the image is pushed to Amazon ECR using OIDC (no stored AWS keys), tagged with the commit SHA.
